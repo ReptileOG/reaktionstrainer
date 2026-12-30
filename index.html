@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reaktionstrainer</title>
+<meta name="claude:search" content="Ein Reaktionstrainer mit achtzehn kurzen Übungen für Reaktionszeit, schnelle Entscheidungen, Augen und Hand-Auge-Koordination. Man wählt ein Ziel wie Gaming oder Ballsport, trainiert mit mitwachsender Schwierigkeit und verfolgt Können, Rang und Auszeichnungen. Gestaltet wie eine rote Laufbahn, jede Übung ist eine Bahn. Auch: reaction time test, aim trainer, Stroop, Go/No-Go, Schulte-Tabelle, brain training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0e0d);--ink:light-dark(#2a1210,#fbeeea);--soft:light-dark(#6d4a44,#cfaea7);--line:light-dark(#e6d3ce,#4a2a25);--tar:light-dark(#b83f25,#7d2917);--tar2:light-dark(#a5351d,#6c2213);--deep:#260f14;--hit:#5fe0e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:34px}h3{font-size:24px}p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+button,select{font:600 16px/1.2 Barlow,system-ui,sans-serif;color:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
+.btn{border:0;border-radius:6px;background:var(--hit);color:#160609;padding:12px 22px;font-size:18px}
+.ghost{border:2px solid currentColor;border-radius:6px;background:none;padding:9px 18px}
+:focus-visible{outline:3px solid var(--hit);outline-offset:3px}
+[hidden]{display:none!important}
+
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;min-height:min(500px,78vh);display:flex;flex-direction:column;justify-content:space-between;gap:120px;padding-block:28px 32px}
+.hero p{max-width:44ch;margin-top:8px;font-size:17px}
+.today{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;background:var(--deep);padding:18px 20px;border-radius:8px}
+.today ol{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0 0;padding:0;list-style:none}
+.today li::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #fff;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.today li.ok::before{background:var(--hit);border-color:var(--hit)}
+.today>div:first-child{flex:1 1 320px}
+.streak .num{font-size:40px;display:block}
+
+.today .set{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.today select{background:var(--deep);border:2px solid #fff;border-radius:6px;padding:8px 10px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.rank{flex:0 1 200px}.rank .num{font-size:28px;display:block}
+.meter{height:8px;border-radius:4px;background:#5a3037;margin:8px 0 4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--hit)}
+.track{background:var(--tar);color:#fff;padding-block:36px 44px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.seg{display:flex;border:2px solid #fff;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 16px;color:#fff}
+.seg button[aria-pressed=true]{background:#fff;color:#2a1210}
+.track h3{padding:22px 0 8px}
+.lane{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 84px;gap:20px;align-items:center;width:100%;border:0;border-top:3px solid #fff;background:none;color:#fff;text-align:left;padding:10px 0;font-weight:400}
+.lane:last-child{border-bottom:3px solid #fff}
+.lane:hover{background:var(--tar2)}
+.lane b{display:block;font:700 22px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.lane .v{text-align:right;font-weight:600}
+.run{position:relative;height:34px;margin-right:34px;background:linear-gradient(#ffffff70,#ffffff70) center/100% 2px no-repeat}
+.run i{position:absolute;top:0;width:34px;height:34px;border-radius:50%;background:#fff;color:#2a1210;display:grid;place-items:center;font:600 15px Barlow,sans-serif}
+.run::before,.run::after{content:"";position:absolute;top:8px;height:18px;width:2px;background:#fff;margin-left:17px}.run::before{left:50%}.run::after{left:75%}
+.run i{z-index:1}.lane small{font-size:14px;font-weight:400;display:block}
+.run i.on{background:var(--hit)}
+
+.prof{padding-block:40px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:18px}
+#radar{display:block;width:100%;max-width:440px;margin:auto}#radar text{fill:var(--ink);font:600 15px Barlow,sans-serif}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin:12px 0 8px;max-width:420px}
+.cal i{aspect-ratio:1;border-radius:3px;background:var(--line)}.cal i.fut{visibility:hidden}
+.soft{color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;margin:12px 0 0;padding:0;list-style:none}
+.badges li{border-top:1px solid var(--line);padding:12px 0 12px 34px;position:relative;color:var(--soft)}
+.badges li::before{content:"";position:absolute;left:2px;top:16px;width:18px;height:18px;border-radius:50%;border:2px solid var(--soft)}
+.badges li.ok::before{background:var(--tar);border-color:var(--tar)}.badges li.ok b{color:var(--ink)}.badges b{display:block}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.prog{padding-block:40px 28px}
+.prog select{border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px;max-width:100%}
+.figs{display:flex;flex-wrap:wrap;gap:12px 44px;margin:8px 0 16px}
+.figs .num{font-size:44px;display:block}
+.figs span{color:var(--soft)}
+#chart{display:block;width:100%;height:230px}
+#chart text{fill:var(--soft);font:14px Barlow,sans-serif}
+.foot{border-top:1px solid var(--line);margin-top:28px;padding-block:20px;color:var(--soft);display:grid;gap:12px}
+.foot p{max-width:75ch}
+.foot button{justify-self:start;border-color:var(--line);color:var(--ink)}
+
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--deep);color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:3px solid var(--tar)}
+.bar b{font:700 22px "Barlow Condensed",sans-serif;flex:1}
+#arena{position:relative;flex:1;overflow:hidden;outline:0;user-select:none;-webkit-user-select:none}
+#arena.play{touch-action:none;cursor:crosshair}
+.mid{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:20px;text-align:center}
+.mid p{max-width:46ch;font-size:18px}.mid .big{font-size:clamp(72px,16vw,132px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:var(--hit)}
+.bit{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--hit);pointer-events:none}
+.half{position:absolute;top:0;bottom:0;width:50%}.half+.half{left:50%;border-left:3px solid #5a3037}
+.fb{position:absolute;top:14px;left:0;right:0;text-align:center;font-weight:600;font-size:18px;pointer-events:none;z-index:2}
+.opts{position:absolute;bottom:0;left:0;right:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;padding:14px}
+.opts button{min-height:76px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font-size:18px;padding:6px;touch-action:none}
+.grid{position:absolute;inset:0;margin:auto;width:min(92vmin,calc(100vh - 110px),620px);height:min(92vmin,calc(100vh - 110px),620px);display:grid;gap:6px}
+.grid button{border:0;border-radius:6px;background:#fff;color:#2a1210;font:700 clamp(20px,5vmin,34px) "Barlow Condensed",sans-serif;min-height:0;touch-action:none}
+.grid button.ok{background:#5a3037;color:#c39aa1}
+.tries{display:flex;align-items:end;gap:4px;height:64px}
+.tries i{width:12px;background:var(--hit);border-radius:2px 2px 0 0}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.run{grid-row:2;grid-column:1/-1}.hero .in{gap:90px}.seg button{padding:8px 11px}.bar{gap:10px;padding:10px}.bar .ghost{padding:9px 10px}.bar:has(+#arena.play) #snd{display:none}.today{gap:16px 24px}.today .acts{order:1;flex:1 1 100%;flex-direction:row}.acts button{flex:1;padding-inline:8px;font-size:16px}.streak,.rank{order:2}.streak{flex:0 1 110px}.rank{flex:1 1 130px}.streak .num{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33131f"/><stop offset="1" stop-color="#8f3040"/></linearGradient><linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9603c"/><stop offset="1" stop-color="#a8371f"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v300H0z"/>
+<path fill="#4a1a28" d="M0 190Q600 262 1200 190V300H0z"/><path fill="#5f2331" d="M0 226Q600 282 1200 226V300H0z"/>
+<path fill="#2b5a4c" d="M0 278h1200v242H0z"/>
+<path fill="url(#tr)" d="M500 278h200l620 242H-120z"/>
+<g id="lanes" stroke="#fff"></g>
+<path fill="#fff" d="M282 366h636l14 6H268z"/>
+<g><path fill="#1a090d" d="M838 128h12v246h-12zM1098 128h12v246h-12z"/><rect x="820" y="92" width="308" height="82" rx="10" fill="#1a090d"/><path fill="#3a1a21" d="M830 92h288q10 0 10 10H820q0-10 10-10z"/><g id="lights"></g></g>
+</svg>
+<div class="in">
+<div><h1>Reaktionstrainer</h1><p>Achtzehn kurze Übungen für Reaktion, Entscheidung, Augen und Hand. Die Schwierigkeit wächst mit dir mit.</p></div>
+<div class="today"><div><h3 id="tTitle">Training heute</h3><ol id="plan"></ol><div class="set"><select id="goal" aria-label="Trainingsziel"></select><select id="len" aria-label="Länge des Trainings"><option value="3">Kurz, 3 Übungen</option><option value="6">Mittel, 6 Übungen</option><option value="10">Lang, 10 Übungen</option></select></div></div><div class="streak"><span class="num" id="streak">0</span><span id="streakL">Tage in Folge</span></div><div class="rank"><span class="num" id="rank"></span><div class="meter"><i id="xpb"></i></div><span id="xp"></span></div><div class="acts"><button class="btn" id="go">Training starten</button><button class="ghost" id="mixgo">Blitzmix spielen</button></div></div>
+</div></header>
+
+<main>
+<section class="track"><div class="in">
+<div class="top"><h2>Deine Bahnen</h2><div class="seg" id="seg" role="group" aria-label="Stufe"></div></div>
+<p>Die Scheibe zeigt dein Können von 0 bis 100. Bis zur ersten Marke kommst du auf Normal, bis zur zweiten auf Schnell, ganz ins Ziel nur auf Extrem. Auto wählt für jede Übung die passende Stufe.</p>
+<div id="list"></div>
+</div></section>
+<section class="prof"><div class="in"><h2>Dein Profil</h2>
+<div class="cols"><div><svg id="radar" viewBox="0 0 440 330" role="img"></svg><p class="soft" id="radarT"></p></div>
+<div><h3>Letzte zwölf Wochen</h3><div class="cal" id="cal" role="img"></div><p class="soft" id="calT"></p><h3 style="margin-top:22px">Als Nächstes lohnt sich</h3><p id="tip"></p></div></div>
+<h3 style="margin-top:32px">Auszeichnungen</h3><ul class="badges" id="badges"></ul></div></section>
+<section class="prog"><div class="in">
+<div class="top"><h2>Fortschritt</h2><select id="pick" aria-label="Übung"></select></div>
+<div class="figs" id="figs"></div><svg id="chart" role="img" aria-label="Verlauf der Punkte"></svg>
+<div class="foot"><p>Die Punkte sind eine eigene Skala dieser App, kein medizinischer Test. Bildschirm, Maus und Touchscreen verzögern jede Messung, darum vergleiche dich am besten mit dir selbst auf demselben Gerät. Einfache Reaktion hat eine körperliche Untergrenze. Am meisten holst du bei Entscheidungen, Blickführung und Treffsicherheit heraus, und ausgeschlafen bist du schneller.</p><p id="hz"></p><p id="saved">Dein Stand wird in diesem Browser gespeichert.</p><button class="ghost" id="wipe">Alle Ergebnisse löschen</button></div>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-label="Übung"><div class="bar"><b id="dName"></b><span id="dProg"></span><button class="ghost" id="snd"></button><button class="ghost" id="quit">Beenden</button></div><div id="arena" tabindex="-1"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2},avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const day=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const LV=['Normal','Schnell','Extrem','Auto'],arena=$('arena');
+
+/* ---------- Zeichnungen ---------- */
+$('lanes').innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>`<path stroke-width="3" d="M${500+i*25} 278L${-120+i*180} 520"/>`).join('');
+$('lights').innerHTML=[0,1,2,3,4].map(i=>`<circle cx="${862+i*56}" cy="134" r="21" fill="${i<4?'#ff5a3c':'#4a252c'}"/><path d="M${848+i*56} 126a16 16 0 0 1 16-10" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('');
+const ROT={up:0,right:90,down:180,left:270};
+const arrow=(d,c)=>`<svg width="180" height="180" viewBox="0 0 100 100" style="transform:rotate(${ROT[d]}deg)"><path fill="${c}" d="M50 6L92 50H66V94H34V50H8z"/></svg>`;
+const cross=(s,c='#ff5a3c')=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path stroke="${c}" stroke-width="24" stroke-linecap="round" d="M18 18L82 82M82 18L18 82"/></svg>`;
+
+/* ---------- Eingaben ---------- */
+const KEY={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+const dirOf=e=>{if(e.k)return KEY[e.k];const r=arena.getBoundingClientRect(),x=(e.x-r.left)/r.width-.5,y=(e.y-r.top)/r.height-.5;return Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up')};
+const any=e=>!e.k||e.k===' '||e.k==='Enter'?1:undefined;
+const opt=e=>{if(e.k){const n=+e.k-1,bs=arena.querySelectorAll('.opts button');if(bs[n])return n;if(bs.length===2&&(KEY[e.k]==='left'||KEY[e.k]==='right'))return KEY[e.k]==='left'?0:1;return}const b=e.el?.closest?.('.opts button');return b?+b.dataset.i:undefined};
+let cur=null;
+const feed=ev=>{if(!cur||cur.dead||!cur.live)return;
+  if(ev.type==='keydown'){if(ev.repeat||ev.key==='Escape'||ev.key==='Tab'||ev.target.closest?.('.bar'))return;ev.preventDefault()}else ev.preventDefault();
+  const e={t:ev.timeStamp,k:ev.type==='keydown'?ev.key:'',x:ev.clientX,y:ev.clientY,el:ev.target};
+  if(cur.on)return cur.on(e);
+  const w=cur.wait;if(!w)return;const a=w.map(e);if(a===undefined||a===null)return;cur.wait=null;clearTimeout(w.id);w.res({t:e.t,a,e})};
+arena.addEventListener('pointerdown',feed);$('dlg').addEventListener('keydown',feed);
+const ctx=()=>{const c={dead:false,live:true,on:null,wait:null,
+  sleep:ms=>new Promise(r=>setTimeout(()=>c.dead||r(),ms)),
+  ask:(ms,map=any)=>new Promise(res=>{const w={res,map};w.id=setTimeout(()=>{if(c.wait===w)c.wait=null;c.dead||res(null)},Math.max(0,ms));c.wait=w}),
+  show:f=>new Promise(r=>requestAnimationFrame(()=>{if(c.dead)return;f();requestAnimationFrame(t=>c.dead||r(t))})),
+  frames:f=>new Promise(r=>{const k=t=>{if(c.dead)return;f(t)===false?r():requestAnimationFrame(k)};requestAnimationFrame(k)}),
+  put:h=>{st.innerHTML=h},combo:0,fb:s=>{fb.style.color='#fff';fb.textContent=s},
+  ok:(s='')=>{c.combo++;fb.style.color='#5fe0e6';fb.textContent=[s,c.combo>4?'Serie '+c.combo:''].filter(Boolean).join(', ');sfx(520*2**(Math.min(c.combo,12)/12))},
+  bad:s=>{c.combo=0;fb.style.color='#ff8a70';fb.textContent=s;sfx(150);try{navigator.vibrate?.(40)}catch{}},
+  burst:(x,y)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<8;i++){const b=document.createElement('i'),w=i*Math.PI/4;b.className='bit';b.style.left=x-5+'px';b.style.top=y-5+'px';arena.append(b);b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(w)*64}px,${Math.sin(w)*64}px) scale(.3)`,opacity:0}],{duration:320,easing:'ease-out'}).onfinish=()=>b.remove()}},
+  prog:s=>{$('dProg').textContent=s}};
+  arena.innerHTML='<div class="fb"></div><div></div>';const [fb,st]=arena.children;return c};
+let ac;const tone=(f,vol=.3)=>{ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2);return performance.now()+1000*(ac.outputLatency||ac.baseLatency||0)};
+const sfx=f=>{if(ac&&!S.mute&&cur?.game?.id!=='ton')tone(f,.07)};
+const ms=v=>Math.round(v)+' ms';
+
+/* Gemeinsamer Ablauf: n Reize, je eine Antwort */
+async function trials(c,n,limit,next){const rt=[];let err=0;
+  for(let i=0;i<n;i++){c.prog(`${i+1} / ${n}`);c.put('<div class="stim num" style="font-size:44px">+</div>');await c.sleep(rnd(350,900));
+    const q=next(i),t0=await c.show(()=>{c.put(q.html);q.after?.()}),a=await c.ask(limit,q.map);
+    if(q.stop){if(a){err++;c.bad('Nicht drücken')}else c.ok('Richtig gewartet')}
+    else if(!a){err++;c.bad('Zu langsam')}
+    else if(a.a!==q.want){err++;c.bad('Falsch')}
+    else{rt.push(a.t-t0);c.ok(ms(a.t-t0))}q.done?.(!!a)}
+  await c.sleep(400);return{v:rt.length?med(rt):limit,err,rt}}
+/* Einfache Reaktion mit Frühstart-Erkennung */
+async function simple(c,fire,clear){const rt=[];let err=0;
+  while(rt.length<5){c.prog(`${rt.length+1} / 5`);clear();const early=await c.ask(rnd(1400,4000));
+    if(early){err++;c.bad('Frühstart');await c.sleep(700);continue}
+    const f=await fire();if(f===null)continue;if(f===false){err++;continue}
+    const a=await c.ask(1500);if(!a){err++;c.bad('Verpasst');if(err>8)break;continue}
+    const d=a.t-f;if(d<90){err++;c.bad('Frühstart')}else{rt.push(d);c.ok(ms(d))}
+    await c.sleep(500);if(err>12)break}
+  return{v:rt.length?med(rt):1500,err,rt}}
+const buttons=a=>`<div class="opts">${a.map((x,i)=>`<button tabindex="-1" data-i="${i}">${x}</button>`).join('')}</div>`;
+
+const COL=[['Rot','#ff5a3c'],['Blau','#5b9dff'],['Gelb','#ffe45c'],['Grün','#57d97b']];
+/* r: [0 Punkte, 100 Punkte], pen: Abzug je Fehler */
+const G=[
+{id:'licht',n:'Startlicht',g:0,u:'ms',r:[550,190],pen:4,s:'Drück, sobald es hell wird',how:['Warte, bis das ganze Feld hell wird. Dann sofort drücken.','Ein Punkt leuchtet irgendwo auf. Sofort drücken, egal wo.','Ein kleiner Punkt blitzt nur ganz kurz auf. Sofort drücken.'],key:'Tippen, klicken oder Leertaste',
+ play:(c,l)=>simple(c,async()=>{const t=await c.show(()=>c.put(l?`<div class="dot" style="left:${rnd(12,88)}%;top:${rnd(15,85)}%;width:${l>1?34:90}px;height:${l>1?34:90}px"></div>`:'<div style="position:absolute;inset:0;background:var(--hit)"></div>'));if(l>1)setTimeout(()=>c.dead||c.put(''),90);return t},()=>c.put(l?'':'<div class="stim" style="font-size:20px">Warten</div>'))},
+{id:'ton',n:'Startschuss',g:0,u:'ms',r:[520,170],pen:4,s:'Reagiere nur auf dein Gehör',how:['Drück, sobald du den Ton hörst. Ton am Gerät einschalten.','Der Ton ist jetzt leise. Drück, sobald du ihn hörst.','Nur beim hohen Ton drücken. Beim tiefen stillhalten.'],key:'Tippen, klicken oder Leertaste',
+ play:(c,l)=>simple(c,async()=>{if(l>1&&Math.random()<.4){tone(260);const a=await c.ask(900);c.fb(a?'Das war der tiefe Ton':'Richtig gewartet');return a?false:null}return tone(l>1?1100:880,l===1?.05:.3)},()=>c.put('<div class="stim" style="font-size:20px">Hör hin</div>'))},
+{id:'gonogo',n:'Los oder Stopp',g:0,u:'ms',r:[600,260],pen:7,s:'Kreis drücken, Kreuz ignorieren',how:['Kreis: drücken. Kreuz: Finger weg.','Kreis: drücken. Kreuz: Finger weg. Du hast weniger Zeit.','Kreis: drücken. Kreuz: Finger weg. Fast keine Zeit zum Nachdenken.'],key:'Tippen, klicken oder Leertaste',
+ play:(c,l)=>{const s=shuf(Array.from({length:24},(_,i)=>i<7));return trials(c,24,[900,650,480][l],i=>({stop:s[i],want:1,html:`<div class="stim">${s[i]?cross(170):'<svg width="170" height="170"><circle cx="85" cy="85" r="80" fill="#5fe0e6"/></svg>'}</div>`}))}},
+{id:'pfeil',n:'Pfeilwahl',g:1,u:'ms',r:[950,330],pen:5,s:'Vier Richtungen, eine stimmt',how:['Drück in die Richtung, in die der Pfeil zeigt.','Drück in Pfeilrichtung, jetzt unter Zeitdruck.','Weißer Pfeil: gleiche Richtung. Roter Pfeil: genau entgegengesetzt.'],key:'Pfeiltasten oder auf die passende Seite tippen',
+ play:(c,l)=>trials(c,20,[1800,900,1100][l],()=>{const d=pick(Object.keys(ROT)),x=l>1&&Math.random()<.45;return{map:dirOf,want:x?{up:'down',down:'up',left:'right',right:'left'}[d]:d,html:`<div class="stim">${arrow(d,x?'#ff5a3c':'#fff')}</div>`}})},
+{id:'farbe',n:'Farbfalle',g:1,u:'ms',r:[1700,560],pen:6,s:'Die Farbe zählt, nicht das Wort',how:['In welcher Farbe ist das Wort geschrieben? Lies nicht, schau.','Wähle die Schriftfarbe, jetzt unter Zeitdruck.','Schriftfarbe wählen. Ist das Wort unterstrichen, zählt das Wort selbst.'],key:'Tasten 1 bis 4 oder antippen',
+ play:(c,l)=>trials(c,20,[3000,1500,1700][l],()=>{const w=Math.floor(rnd(0,4)),f=Math.random()<.75?(w+1+Math.floor(rnd(0,3)))%4:w,u=l>1&&Math.random()<.35;return{map:opt,want:u?w:f,html:`<div class="stim num" style="top:38%;font-size:clamp(64px,15vw,120px);color:${COL[f][1]};${u?'text-decoration:underline;text-decoration-thickness:8px':''}">${COL[w][0]}</div>${buttons(COL.map(x=>x[0]))}`}})},
+{id:'regel',n:'Regelwechsel',g:1,u:'ms',r:[1900,620],pen:6,s:'Die Frage wechselt ständig',how:['Oben steht die Frage, darunter die Zahl. Die Frage wechselt alle paar Runden.','Die Frage wechselt öfter und die Zeit ist knapper.','Die Frage kann jede Runde wechseln.'],key:'Pfeiltasten links und rechts oder antippen',
+ play:(c,l)=>{let q=0;return trials(c,20,[3500,1900,1400][l],i=>{if(l>1?Math.random()<.5:i&&i%(l?2:4)===0)q=1-q;const z=pick([1,2,3,4,6,7,8,9]);return{map:opt,want:q?+(z>5):+(z%2===0),html:`<div class="stim" style="top:36%"><h2>${q?'Kleiner oder größer als 5?':'Ungerade oder gerade?'}</h2><div class="num" style="font-size:130px">${z}</div></div>${buttons(q?['Kleiner','Größer']:['Ungerade','Gerade'])}`}})}},
+{id:'rand',n:'Randblick',g:2,u:'ms',r:[900,300],pen:5,s:'Mitte ansehen, Rand bemerken',how:['Schau fest auf das Plus. Am Rand blitzt ein Punkt auf: Drück auf seine Seite.','Der Blitz ist kleiner und kürzer. Augen bleiben in der Mitte.','Wird die Mitte beim Blitz zum roten Kreuz, nicht drücken.'],key:'Pfeiltasten oder auf die passende Seite tippen',
+ play:(c,l)=>trials(c,20,[1500,1000,900][l],()=>{const d=pick(Object.keys(ROT)),x=l>1&&Math.random()<.25,p={up:[50,8],down:[50,92],left:[5,50],right:[95,50]}[d],s=[44,28,20][l],m=x?`<div class="stim">${cross(34)}</div>`:'<div class="stim num" style="font-size:44px">+</div>';return{map:dirOf,want:d,stop:x,html:m+`<div class="dot" style="left:${p[0]}%;top:${p[1]}%;width:${s}px;height:${s}px"></div>`,after:()=>setTimeout(()=>{c.dead||arena.querySelector('.dot')?.remove()},[220,120,70][l])}})},
+{id:'suche',n:'Zahlensuche',g:2,u:'ms',r:[2600,700],pen:3,s:'Finde alle Zahlen der Reihe nach',how:['Tippe 1 bis 16 der Reihe nach an, so schnell du kannst.','Tippe 1 bis 25 der Reihe nach an. Blick möglichst in der Mitte halten.','Tippe 1 bis 36 der Reihe nach an.'],key:'Maus oder Finger. Gewertet wird die Zeit pro Zahl',
+ play:async(c,l)=>{const k=4+l,n=k*k,rt=[];let err=0,want=1,t;c.put(`<div class="grid" style="grid-template:repeat(${k},1fr)/repeat(${k},1fr)">${shuf(Array.from({length:n},(_,i)=>i+1)).map(x=>`<button tabindex="-1" data-z="${x}">${x}</button>`).join('')}</div>`);t=performance.now();
+  while(want<=n){c.prog(`Suche ${want}`);const a=await c.ask(60000,e=>e.el?.dataset?.z);if(!a)break;if(+a.a===want){rt.push(a.t-t);t=a.t;a.e.el.className='ok';want++;c.ok()}else{err++;c.bad('Falsche Zahl')}}
+  return{v:rt.length===n?avg(rt):2600,err,rt}}},
+{id:'spur',n:'Verfolgung',g:2,u:'%',r:[25,96],pen:0,s:'Bleib auf der Scheibe',how:['Halte Maus oder Finger 20 Sekunden lang auf der Scheibe.','Die Scheibe ist kleiner und schneller.','Klein, schnell und mit plötzlichen Tempowechseln.'],key:'Maus bewegen oder Finger liegen lassen',
+ play:async(c,l)=>{const R=[48,38,28][l],sp=[.75,1.15,1.5][l];let m=null,on=0,all=0,ph=rnd(0,6),s0=0,last=0;c.put(`<div class="dot" style="width:${R*2}px;height:${R*2}px"></div>`);const d=arena.querySelector('.dot'),mv=e=>m=[e.clientX,e.clientY];arena.addEventListener('pointermove',mv);c.on=e=>{if(!e.k)m=[e.x,e.y]};c.off=()=>arena.removeEventListener('pointermove',mv);
+  await c.frames(t=>{if(!s0)s0=last=t;const dt=Math.min(50,t-last),s=(t-s0)/1000;last=t;ph+=dt/1000*sp*(l>1?1+.7*Math.sin(s*2.3):1);const r=arena.getBoundingClientRect(),x=r.width/2+(r.width/2-R-10)*Math.sin(ph*1.3)*.95,y=r.height/2+(r.height/2-R-10)*Math.sin(ph*1.9+1)*.9;d.style.left=x+'px';d.style.top=y+'px';
+   const ok=m&&Math.hypot(m[0]-r.left-x,m[1]-r.top-y)<=R;d.style.background=ok?'#5fe0e6':'#fff';if(s>1.5){all+=dt;if(ok)on+=dt}c.prog(Math.max(0,Math.ceil(21.5-s))+' s');return s<21.5});
+  c.off();return{v:all?100*on/all:0,err:0,rt:[]}}},
+{id:'ziel',n:'Zielscheiben',g:3,u:'ms',r:[1300,390],pen:4,s:'Triff 25 Ziele nacheinander',how:['Triff 25 Scheiben so schnell wie möglich. Daneben kostet Punkte.','Kleinere Scheiben. Erst hinsehen, dann treffen.','Sehr kleine Scheiben.'],key:'Maus oder Finger. Gewertet wird die Zeit pro Ziel',
+ play:async(c,l)=>{const R=[38,27,18][l],rt=[];let err=0,ox=.5,oy=.5;for(let i=0;i<25;i++){c.prog(`${i+1} / 25`);const r=arena.getBoundingClientRect();let x,y;do{x=rnd(.06,.94);y=rnd(.1,.93)}while(Math.hypot(x-ox,y-oy)<.25);ox=x;oy=y;const X=clamp(x*r.width,R+4,r.width-R-4),Y=clamp(y*r.height,R+4,r.height-R-4);
+  const t0=await c.show(()=>c.put(`<div class="dot" style="left:${X}px;top:${Y}px;width:${R*2}px;height:${R*2}px;background:radial-gradient(circle,#ff5a3c 0 30%,#fff 31% 64%,#5fe0e6 65%)"></div>`));
+  for(;;){const a=await c.ask(8000,e=>e.k?undefined:e);if(!a){err++;break}const q=arena.getBoundingClientRect();if(Math.hypot(a.e.x-q.left-X,a.e.y-q.top-Y)<=R+3){rt.push(a.t-t0);c.ok(ms(a.t-t0));c.burst(X,Y);break}err++;c.bad('Daneben')}}
+  return{v:rt.length?avg(rt):1300,err,rt}}},
+{id:'linie',n:'Ziellinie',g:3,u:'ms',r:[130,12],pen:4,s:'Drück genau im richtigen Moment',how:['Eine Scheibe läuft los. Drück genau dann, wenn sie die Linie erreicht.','Die Scheibe läuft schneller.','Kurz vor der Linie verschwindet die Scheibe. Spür das Tempo.'],key:'Tippen, klicken oder Leertaste. Gewertet wird die Abweichung',
+ play:async(c,l)=>{const T=[1500,950,1200][l],rt=[];let err=0;for(let i=0;i<10;i++){c.prog(`${i+1} / 10`);c.put('<div style="position:absolute;left:78%;top:22%;bottom:22%;width:4px;margin-left:-2px;background:#fff"></div><div class="dot" style="left:6%;top:50%;width:48px;height:48px"></div>');const d=arena.querySelector('.dot'),D=T*rnd(.85,1.2);await c.sleep(rnd(700,1600));let go=true,s0=0;
+  const s=await c.show(()=>{});s0=s;c.frames(t=>{const p=(t-s0)/D;d.style.left=6+72*p+'%';if(l>1)d.style.opacity=p>.55?0:1;return go&&p<1.3});
+  const a=await c.ask(D+300);go=false;const e=a?a.t-s0-D:300;if(Math.abs(e)>=300)err++;rt.push(Math.min(300,Math.abs(e)));d.style.opacity=1;if(a)d.style.left=6+72*(a.t-s0)/D+'%';Math.abs(e)<40?c.ok(Math.abs(e)<12?'Perfekt':`${ms(Math.abs(e))} zu ${e<0?'früh':'spät'}`):c.bad(!a?'Verpasst':`${ms(Math.abs(e))} zu ${e<0?'früh':'spät'}`);await c.sleep(750)}
+  return{v:avg(rt),err,rt}}},
+{id:'fang',n:'Fallende Scheiben',g:3,u:'%',r:[30,100],pen:5,s:'Fang alles, bevor es unten ist',how:['Tippe die Scheiben an, bevor sie unten ankommen. Kreuze fallen lassen.','Mehr Scheiben, mehr Tempo. Kreuze fallen lassen.','Sehr schnell. Behalte das ganze Feld im Blick.'],key:'Maus oder Finger',
+ play:async(c,l)=>{const N=32,gap=[820,600,430][l],D=[2900,2150,1600][l],bad=shuf(Array.from({length:N},(_,i)=>i<7));let live=[],made=0,hit=0,err=0,s0=0;c.put('');const box=arena.children[1];
+  c.on=e=>{if(e.k)return;const r=arena.getBoundingClientRect(),b=live.map(o=>[Math.hypot(e.x-r.left-o.x,e.y-r.top-o.y),o]).sort((a,b)=>a[0]-b[0])[0];if(!b||b[0]>42)return;const o=b[1];live=live.filter(x=>x!==o);o.el.remove();if(o.bad){err++;c.bad('Das war ein Kreuz')}else{hit++;c.ok();c.burst(o.x,o.y)}};
+  await c.frames(t=>{if(!s0)s0=t;const r=arena.getBoundingClientRect();while(made<N&&t-s0>made*gap){const b=bad[made],el=document.createElement('div'),x=rnd(40,r.width-40);el.className='dot';el.style.cssText=`width:62px;height:62px;left:${x}px;top:-40px;${b?'background:none;display:grid;place-items:center':''}`;if(b)el.innerHTML=cross(54);box.append(el);live.push({el,x,y:-40,bad:b,t:s0+made*gap});made++}
+   live=live.filter(o=>{o.y=-40+(r.height+80)*(t-o.t)/D;o.el.style.top=o.y+'px';if(o.y>r.height+38){o.el.remove();return false}return true});c.prog(`${hit} gefangen`);return made<N||live.length>0});
+  return{v:100*hit/25,err,rt:[]}}},
+{id:'stopp',n:'Notbremse',g:1,u:'ms',r:[900,340],pen:5,s:'Loslegen und doch noch abbrechen',how:['Drück in Pfeilrichtung. Wird der Pfeil rot, brich ab und drück nicht.','Drück in Pfeilrichtung, bei Rot abbrechen. Das Rot kommt immer später, je besser du bremst.','Kaum Zeit zum Abwarten. Wer zögert, ist zu langsam.'],key:'Pfeiltasten links und rechts oder auf die Seite tippen',
+ play:(c,l)=>{let w=200;const z=shuf(Array.from({length:24},(_,i)=>i<7));return trials(c,24,[1000,780,640][l],i=>{const d=pick(['left','right']),x=z[i];return{map:e=>{const q=dirOf(e);if(e.k)return q==='left'||q==='right'?q:undefined;const r=arena.getBoundingClientRect();return e.x<r.left+r.width/2?'left':'right'},want:d,stop:x,html:`<div class="stim">${arrow(d,'#fff')}</div>`,after:()=>{if(x)setTimeout(()=>c.dead||arena.querySelector('.stim path')?.setAttribute('fill','#ff5a3c'),w)},done:p=>{if(x)w=clamp(w+(p?-50:40),80,350)}}})}},
+{id:'gegen',n:'Gegenblick',g:2,u:'ms',r:[1250,560],pen:6,s:'Schau weg vom Blitz',how:['Ein Kreis blitzt auf einer Seite auf. Schau sofort zur anderen Seite: Dort erscheint kurz ein Pfeil. Drück seine Richtung.','Der Pfeil ist kürzer zu sehen. Lass dich vom Blitz nicht fangen.','Der Pfeil ist nur einen Wimpernschlag lang da.'],key:'Pfeiltasten oder auf die passende Seite tippen',
+ play:(c,l)=>trials(c,16,[2200,1700,1400][l],()=>{const a=Math.random()<.5,d=pick(Object.keys(ROT));return{map:dirOf,want:d,html:`<div class="dot" style="left:${a?12:88}%;top:50%;width:64px;height:64px"></div><div class="stim ziel" style="left:${a?88:12}%;visibility:hidden;zoom:.36">${arrow(d,'#fff')}</div>`,after:()=>{const f=arena.querySelector('.dot'),z=arena.querySelector('.ziel');setTimeout(()=>{f.remove();z.style.visibility='visible'},160);setTimeout(()=>z.remove(),160+[520,340,220][l])}}})},
+{id:'multi',n:'Alle im Blick',g:2,u:'%',r:[40,100],pen:0,s:'Mehrere Scheiben gleichzeitig verfolgen',how:['Drei Scheiben leuchten kurz auf, dann sehen alle gleich aus und bewegen sich. Tippe am Ende deine drei an.','Jetzt sind es vier Scheiben und mehr Tempo.','Fünf Scheiben, hohes Tempo. Schau in die Mitte und verfolge sie als Gruppe.'],key:'Maus oder Finger',
+ play:async(c,l)=>{const T=[3,4,5][l],N=[8,9,10][l],V=[95,140,185][l],R=23;let hit=0;for(let k=0;k<4;k++){c.prog(`${k+1} / 4`);c.fb('Merk dir die leuchtenden Scheiben');let r=arena.getBoundingClientRect();const o=[];let gap=R*2.3;while(o.length<N){gap*=.998;const x=rnd(R+4,r.width-R-4),y=rnd(R+44,r.height-R-4);if(o.every(p=>Math.hypot(p.x-x,p.y-y)>gap)){const w=rnd(0,6.28);o.push({x,y,vx:V*Math.cos(w),vy:V*Math.sin(w)})}}
+  c.put(o.map((p,i)=>`<div class="dot" style="width:${R*2}px;height:${R*2}px;left:0;top:0;background:${i<T?'#5fe0e6':'#fff'}"></div>`).join(''));const el=[...arena.children[1].children],pos=()=>o.forEach((p,i)=>el[i].style.transform=`translate(${p.x-R}px,${p.y-R}px)`);pos();await c.sleep(1700);el.forEach(e=>e.style.background='#fff');c.fb('Verfolgen');let s0=0,la=0;
+  await c.frames(t=>{if(!s0)s0=la=t;const dt=Math.min(40,t-la)/1000;la=t;r=arena.getBoundingClientRect();for(const p of o){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<R||p.x>r.width-R){p.vx=(p.x<R?1:-1)*Math.abs(p.vx);p.x=clamp(p.x,R,r.width-R)}if(p.y<R+40||p.y>r.height-R){p.vy=(p.y<R+40?1:-1)*Math.abs(p.vy);p.y=clamp(p.y,R+40,r.height-R)}}
+   for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=o[i],b=o[j],dx=b.x-a.x,dy=b.y-a.y,D=Math.hypot(dx,dy)||1;if(D<R*2){const nx=dx/D,ny=dy/D,q=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny,m=(R*2-D)/2;a.x-=nx*m;a.y-=ny*m;b.x+=nx*m;b.y+=ny*m;if(q>0){a.vx-=q*nx;a.vy-=q*ny;b.vx+=q*nx;b.vy+=q*ny}}}
+   pos();return t-s0<5000});
+  c.fb(`Tippe deine ${T} Scheiben an`);const got=new Set();while(got.size<T){const a=await c.ask(20000,e=>{if(e.k)return;const q=arena.getBoundingClientRect(),b=o.map((p,i)=>[Math.hypot(e.x-q.left-p.x,e.y-q.top-p.y),i]).filter(x=>!got.has(x[1])).sort((x,y)=>x[0]-y[0])[0];return b[0]<R+14?b[1]:undefined});if(!a)break;got.add(a.a);if(a.a<T){hit++;el[a.a].style.background='#5fe0e6';c.ok()}else{el[a.a].style.background='#ff5a3c';c.bad('Die war es nicht')}}
+  for(let i=0;i<T;i++)el[i].style.outline='4px solid #5fe0e6';await c.sleep(900)}
+  return{v:100*hit/(4*T),err:0,rt:[]}}},
+{id:'flug',n:'Bewegte Ziele',g:3,u:'ms',r:[1700,520],pen:4,s:'Triff, was nicht stillhält',how:['Triff 20 Scheiben, die sich bewegen. Ziel dorthin, wo sie gleich sind.','Schneller und kleiner.','Sehr schnell, und die Scheiben ändern ihre Richtung.'],key:'Maus oder Finger. Gewertet wird die Zeit pro Ziel',
+ play:async(c,l)=>{const R=[36,28,22][l],V=[130,210,280][l],rt=[];let err=0;for(let i=0;i<20;i++){c.prog(`${i+1} / 20`);let r=arena.getBoundingClientRect(),x=rnd(R,r.width-R),y=rnd(R+30,r.height-R),w=rnd(0,6.28),la=0,s0=0,nt=0;const t0=await c.show(()=>c.put(`<div class="dot" style="width:${R*2}px;height:${R*2}px;left:${x}px;top:${y}px;background:radial-gradient(circle,#ff5a3c 0 30%,#fff 31% 64%,#5fe0e6 65%)"></div>`)),d=arena.querySelector('.dot');let vx=V*Math.cos(w),vy=V*Math.sin(w),got=0;
+  c.on=e=>{if(e.k||got)return;const q=arena.getBoundingClientRect();if(Math.hypot(e.x-q.left-x,e.y-q.top-y)<=R+5){got=e.t}else{err++;c.bad('Daneben')}};
+  await c.frames(t=>{if(got)return false;if(!s0){s0=la=t;nt=t+700}const dt=Math.min(40,t-la)/1000;la=t;r=arena.getBoundingClientRect();if(l>1&&t>nt){nt=t+rnd(400,900);w=rnd(0,6.28);vx=V*Math.cos(w);vy=V*Math.sin(w)}x+=vx*dt;y+=vy*dt;if(x<R||x>r.width-R){vx=(x<R?1:-1)*Math.abs(vx);x=clamp(x,R,r.width-R)}if(y<R||y>r.height-R){vy=(y<R?1:-1)*Math.abs(vy);y=clamp(y,R,r.height-R)}d.style.left=x+'px';d.style.top=y+'px';return t-s0<7000});
+  c.on=null;if(got){rt.push(got-t0);c.ok(ms(got-t0));c.burst(x,y)}else{err++;c.bad('Zu langsam')}}
+  return{v:rt.length?avg(rt):1700,err,rt}}},
+{id:'zwei',n:'Zwei Hände',g:3,u:'ms',r:[850,300],pen:5,s:'Links, rechts oder beide zugleich',how:['Leuchtet links, drück mit links. Leuchtet rechts, mit rechts. Leuchten beide, drück beide.','Gleiche Regel, weniger Zeit.','Rote Scheiben vertauschen die Hände: Rot links heißt rechts drücken.'],key:'Tasten F und J, oder mit beiden Daumen auf die Hälften tippen',
+ play:async(c,l)=>{const L=[1600,950,1000][l],rt=[];let err=0;for(let i=0;i<24;i++){c.prog(`${i+1} / 24`);const H=x=>`<div class="half">${x}</div>`;c.put(H('')+H(''));await c.sleep(rnd(450,1000));const k=pick([1,2,3]),x=l>1&&k<3&&Math.random()<.45,want=x?3-k:k,D=`<div class="dot" style="left:50%;top:50%;width:min(130px,34vw);height:min(130px,34vw);${x?'background:#ff5a3c':''}"></div>`;let got=0,end=0;
+  const t0=await c.show(()=>c.put(H(k&1?D:'')+H(k&2?D:'')));await new Promise(res=>{const id=setTimeout(()=>c.dead||res(),L);c.on=e=>{const r=arena.getBoundingClientRect(),b=e.k?({f:1,F:1,ArrowLeft:1,j:2,J:2,ArrowRight:2})[e.k]:e.x<r.left+r.width/2?1:2;if(!b)return;got|=b;if((got|want)!==want||got===want){end=e.t;clearTimeout(id);res()}}});c.on=null;
+  if(!end){err++;c.bad(got?'Die zweite Hand fehlt':'Zu langsam')}else if(got!==want){err++;c.bad('Falsche Hand')}else{rt.push(end-t0);c.ok(ms(end-t0))}}
+  await c.sleep(300);return{v:rt.length?med(rt):L,err,rt}}},
+{id:'mix',n:'Blitzmix',g:4,u:'Runden',r:[4,45],pen:0,s:'Jede Runde eine andere Aufgabe, drei Leben',how:['Jede Runde kommt eine andere Aufgabe und die Zeit wird immer knapper. Du hast drei Leben.','Du startest schon mit wenig Zeit. Drei Leben.','Vom ersten Moment an Vollgas. Drei Leben.'],key:'Alles geht mit Maus oder Finger. Pfeil- und Zahlentasten funktionieren auch',
+ play:async(c,l)=>{let lives=3,n=0,last=-1,lim=[2800,2100,1600][l];const P=()=>shuf([[20,45],[50,45],[80,45],[20,75],[50,75],[80,75]]),two=(t,h,b,w)=>({t,h:h+buttons(b),map:opt,want:w});
+  const M=[()=>{const d=pick(Object.keys(ROT));return{t:'In Pfeilrichtung',h:`<div class="stim" style="top:55%">${arrow(d,'#fff')}</div>`,map:dirOf,want:d}},
+  ()=>{const d=pick(Object.keys(ROT));return{t:'Gegen die Pfeilrichtung',h:`<div class="stim" style="top:55%">${arrow(d,'#ff5a3c')}</div>`,map:dirOf,want:{up:'down',down:'up',left:'right',right:'left'}[d]}},
+  ()=>{const w=Math.floor(rnd(0,4)),f=(w+1+Math.floor(rnd(0,3)))%4;return two('Welche Schriftfarbe?',`<div class="stim num" style="top:45%;font-size:90px;color:${COL[f][1]}">${COL[w][0]}</div>`,COL.map(x=>x[0]),f)},
+  ()=>{const p=P();return{t:'Triff den Kreis',h:p.slice(0,4).map((q,i)=>i?`<div class="stim" style="left:${q[0]}%;top:${q[1]}%">${cross(64)}</div>`:`<div class="dot" style="left:${q[0]}%;top:${q[1]}%;width:72px;height:72px"></div>`).join(''),map:e=>{if(e.k)return;const b=arena.querySelector('.dot').getBoundingClientRect();return Math.hypot(e.x-b.left-36,e.y-b.top-36)<44},want:true}},
+  ()=>({t:'Nicht drücken',h:`<div class="stim" style="top:55%"><svg width="170" height="170"><circle cx="85" cy="85" r="80" fill="#5fe0e6"/></svg></div>`,map:e=>e.k&&e.k.length>1&&!KEY[e.k]?undefined:1,stop:true}),
+  ()=>{const a=Math.floor(rnd(11,99));let b;do b=Math.floor(rnd(11,99));while(b===a);return two('Welche Zahl ist größer?','',[a,b].map(x=>`<span class="num" style="font-size:54px">${x}</span>`),+(b>a))},
+  ()=>{const a=Math.floor(rnd(2,10)),b=Math.floor(rnd(2,10)),o=Math.random()<.5;return two('Stimmt die Rechnung?',`<div class="stim num" style="top:45%;font-size:76px;white-space:nowrap">${a} + ${b} = ${a+b+(o?0:pick([-2,-1,1,2]))}</div>`,['Stimmt','Falsch'],o?0:1)},
+  ()=>{const p=P(),z=Math.floor(rnd(2,7));return two('Gerade oder ungerade viele?',p.slice(0,z).map(q=>`<div class="dot" style="left:${q[0]}%;top:${q[1]*.8}%;width:44px;height:44px;background:#fff"></div>`).join(''),['Gerade','Ungerade'],z%2)}];
+  while(lives&&n<60){let k;do k=Math.floor(rnd(0,M.length));while(k===last);last=k;const q=M[k]();c.prog(`Runde ${n+1}, Leben ${lives}`);c.put('');await c.sleep(260);
+   await c.show(()=>c.put(`<div class="stim" style="top:15%;width:94%"><h2>${q.t}</h2><div class="meter" style="max-width:320px;margin:10px auto"><i></i></div></div>${q.h}`));const T=q.stop?Math.min(lim,1100):lim;arena.querySelector('.meter i').animate([{transform:'none'},{transform:'scaleX(0)'}],{duration:T,fill:'forwards'}).effect.target.style.transformOrigin='left';
+   const a=await c.ask(T,q.map);if(q.stop?!a:a&&a.a===q.want){n++;c.ok()}else{lives--;c.bad(q.stop?'Nicht drücken':a?'Falsch':'Zu langsam')}lim=Math.max(620,lim*.965)}
+  await c.sleep(400);return{v:n,err:0,rt:[]}}}
+];
+const GOAL={alle:['Ziel: Ausgewogen'],game:['Ziel: Gaming','ziel','flug','spur','licht','rand','pfeil','multi','stopp','regel','gonogo'],ball:['Ziel: Ballsport','fang','flug','multi','zwei','gegen','linie','rand','pfeil','stopp','ton'],kampf:['Ziel: Kampfsport','licht','gonogo','stopp','rand','zwei','pfeil','gegen','flug','linie','ton'],kopf:['Ziel: Schnell entscheiden','farbe','regel','stopp','gonogo','pfeil','gegen','suche','multi','zwei','rand']};
+const GR=['Reaktion','Entscheidung','Augen','Hand und Auge','Finale'],by=id=>G.find(g=>g.id===id);
+const points=(g,o)=>Math.round(clamp(100*(o.v-g.r[0])/(g.r[1]-g.r[0])-g.pen*o.err,0,100));
+const val=(g,v)=>Math.round(v)+' '+g.u;
+
+/* ---------- Speicher ---------- */
+const K='reaktionstrainer1',S={log:[],lv:3,plan:null,wiped:0,goal:'alle',len:6,mute:false,ver:0};
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.log))Object.assign(S,o)}catch{}
+if(S.ver!==2){S.ver=2;S.lv=3;S.plan=null}if(!GOAL[S.goal])S.goal='alle';
+const merge=o=>{S.wiped=Math.max(S.wiped||0,+o.wiped||0);const m=new Map();for(const e of [...(Array.isArray(o.log)?o.log:[]),...S.log])if(e&&by(e.g)&&+e.t>S.wiped&&isFinite(e.v)&&isFinite(e.p))m.set(e.t+e.g,{t:+e.t,g:e.g,l:clamp(e.l|0,0,2),v:+e.v,p:+e.p,e:+e.e||0,...(isFinite(e.s)&&e.s!==null?{s:+e.s}:{})});S.log=[...m.values()].sort((a,b)=>a.t-b.t).slice(-3000)};
+let ref=null,busy=false,again=false;
+const local=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+async function push(){if(!ref)return;if(busy){again=true;return}busy=true;try{const s=await ref.get();if(!s.metadata?.fromCache){merge(s.exists?s.data():{});local();await ref.set({log:S.log,wiped:S.wiped})}$('saved').textContent='Dein Stand wird privat in deinem Claude-Konto gespeichert und ist auf allen Geräten da.'}catch{$('saved').textContent='Dein Stand ist in diesem Browser gespeichert. Der Abgleich mit deinem Konto klappt gerade nicht.'}busy=false;if(again){again=false;push()}}
+const save=()=>{local();push()};
+(async()=>{try{const [db,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/training');await push();draw()}catch{}})();
+
+/* ---------- Übersicht ---------- */
+/* Auto: ab 80 Punkten eine Stufe höher, nach zwei Läufen unter 25 eine tiefer */
+const lvOf=id=>{if(S.lv<3)return S.lv;const a=S.log.filter(e=>e.g===id),z=a.at(-1);if(!z)return 0;if(z.p>=80)return Math.min(2,z.l+1);const y=a.at(-2);return z.p<25&&y&&y.l===z.l&&y.p<25?Math.max(0,z.l-1):z.l};
+const runs=(id,l=lvOf(id))=>S.log.filter(e=>e.g===id&&e.l===l);
+/* Können 0 bis 100: Normal zählt bis 50, Schnell bis 75, Extrem bis 100 */
+const score=(id,till=Infinity)=>{let b=null;for(let l=0;l<3;l++){const a=S.log.filter(e=>e.g===id&&e.l===l&&e.t<=till).slice(-3);if(a.length)b=Math.max(b??0,avg(a.map(e=>e.p))*[.5,.75,1][l])}return b===null?null:Math.round(b)};
+const skill=(i,till)=>{const a=G.filter(g=>g.g===i).map(g=>score(g.id,till)).filter(x=>x!==null);return a.length?Math.round(avg(a)):null};
+const RANK=[[0,'Einsteiger'],[500,'Läufer'],[2000,'Sprinter'],[5000,'Finalist'],[10000,'Medaillist'],[20000,'Champion'],[40000,'Legende']];
+const xpOf=()=>S.log.reduce((n,e)=>n+10+Math.round(e.p*[1,1.5,2][e.l]),0);
+const best=()=>{const d=[...new Set(S.log.map(e=>day(e.t)))].sort();let m=0,n=0,p=null;for(const x of d){const y=new Date(x+'T12:00');y.setDate(y.getDate()-1);n=p===day(+y)?n+1:1;p=x;m=Math.max(m,n)}return m};
+const has=(f)=>S.log.some(f),BADGE=[['Erster Start','Einen Lauf beenden',()=>S.log.length>0],['Alle Bahnen','Jede der 18 Übungen einmal machen',()=>G.every(g=>has(e=>e.g===g.id))],['Sieben am Stück','Sieben Tage in Folge trainieren',()=>best()>6],['Dreißig am Stück','Dreißig Tage in Folge trainieren',()=>best()>29],['Unter 250','Startlicht oder Startschuss unter 250 ms',()=>has(e=>/^(licht|ton)$/.test(e.g)&&e.v<250)],['Kühler Kopf','Notbremse auf Schnell ohne Fehler',()=>has(e=>e.g==='stopp'&&e.l>0&&!e.e)],['Scharfschütze','Zielscheiben auf Schnell ohne Fehlschuss',()=>has(e=>e.g==='ziel'&&e.l>0&&!e.e)],['Punktlandung','Ziellinie mit höchstens 15 ms Abweichung',()=>has(e=>e.g==='linie'&&e.v<=15)],['Adlerauge','Alle im Blick mit 100 Prozent',()=>has(e=>e.g==='multi'&&e.v>=100)],['Blitzgescheit','30 Runden im Blitzmix',()=>has(e=>e.g==='mix'&&e.v>=30)],['Ganz oben','80 Punkte auf Extrem',()=>has(e=>e.l>1&&e.p>=80)],['Hundert Läufe','Hundert Läufe beenden',()=>S.log.length>99]];
+function plan(){const d=day(),k=S.goal+S.len;if(S.plan?.d!==d||S.plan.k!==k||!S.plan.ids?.every(by)){const last=id=>S.log.findLast(e=>e.g===id)?.t||0,
+  pool=S.goal==='alle'?G.filter(g=>g.g<4).map(g=>g.id):GOAL[S.goal].slice(1),fin=S.len>3,N=S.len-(fin?1:0),old=pool.filter(doneToday).slice(0,N);
+  let rest=shuf(pool.filter(i=>!old.includes(i)&&!doneToday(i))).sort((a,b)=>last(a)-last(b)||(score(a)??-1)-(score(b)??-1));
+  if(S.goal==='alle'){const q=[0,1,2,3].map(i=>rest.filter(x=>by(x).g===i)),o=[];while(q.some(x=>x.length))for(const x of shuf(q))if(x.length)o.push(x.shift());rest=o}
+  S.plan={d,k,ids:[...old,...rest].slice(0,N).concat(fin?['mix']:[])};local()}return S.plan.ids}
+const doneToday=id=>S.log.some(e=>e.g===id&&day(e.t)===day());
+function streak(){const s=new Set(S.log.map(e=>day(e.t))),d=new Date();d.setHours(12,0,0,0);if(!s.has(day(+d)))d.setDate(d.getDate()-1);let n=0;while(s.has(day(+d))){n++;d.setDate(d.getDate()-1)}return n}
+function draw(){const ids=plan(),left=ids.filter(i=>!doneToday(i));
+  $('plan').innerHTML=ids.map(i=>`<li class="${doneToday(i)?'ok':''}">${by(i).n}</li>`).join('');
+  $('tTitle').textContent=left.length?'Training heute':'Training heute geschafft';$('go').textContent=left.length===ids.length?'Training starten':left.length?'Training fortsetzen':'Noch eine Runde';
+  const n=streak();$('streak').textContent=n;$('streakL').textContent=n===1?'Trainingstag in Folge':'Trainingstage in Folge';
+  $('seg').innerHTML=LV.map((x,i)=>`<button id="lv${i}" aria-pressed="${i===S.lv}">${x}</button>`).sort((a,b)=>a.includes('>Auto<')?-1:b.includes('>Auto<')?1:0).join('');
+  $('list').innerHTML=GR.map((x,i)=>`<h3>${x}</h3><div>${G.filter(g=>g.g===i).map(g=>{const p=score(g.id),l=lvOf(g.id),a=runs(g.id).at(-1);return`<button class="lane" id="g-${g.id}"><span><b>${g.n}</b>${g.s}</span><span class="run"><i class="${p===null?'':'on'}" style="left:${p??0}%">${p??''}</i></span><span class="v">${a?val(g,a.v):'Start'}<small>${LV[l]}</small></span></button>`}).join('')}</div>`).join('');
+  prof(ids.length-left.length,ids.length);chart()}
+function prof(done,all){
+  $('lights').querySelectorAll('circle').forEach((c,i)=>c.setAttribute('fill',(i+1)/5<=done/all+.001?'#5fe0e6':done?'#4a252c':i<4?'#ff5a3c':'#4a252c'));
+  const x=xpOf(),i=RANK.findLastIndex(r=>x>=r[0]),nx=RANK[i+1];$('rank').textContent=RANK[i][1];$('xpb').style.width=(nx?100*(x-RANK[i][0])/(nx[0]-RANK[i][0]):100)+'%';$('xp').textContent=nx?`Noch ${(nx[0]-x).toLocaleString('de-DE')} XP bis ${nx[1]}`:`${x.toLocaleString('de-DE')} XP`;
+  const now=[0,1,2,3].map(i=>skill(i)),old=[0,1,2,3].map(i=>skill(i,Date.now()-14*864e5)),C=[220,165],A=[[0,-1],[1,0],[0,1],[-1,0]],pt=(v,i,m=110)=>`${C[0]+A[i][0]*m*v/100} ${C[1]+A[i][1]*m*v/100}`,poly=v=>'M'+v.map((x,i)=>pt(x??0,i)).join('L')+'Z';
+  $('radar').innerHTML=[25,50,75,100].map(q=>`<path d="${poly([q,q,q,q])}" fill="none" stroke="var(--line)" stroke-width="${q===100?2:1}"/>`).join('')+(old.some(x=>x!==null)?`<path d="${poly(old)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>`:'')+`<path d="${poly(now)}" fill="var(--tar)" fill-opacity=".75" stroke="var(--tar)" stroke-width="3" stroke-linejoin="round"/>`+[[220,40,'middle'],[338,160,'start'],[220,302,'middle'],[102,160,'end']].map((p,i)=>{const w=i%2?[GR[i]==='Hand und Auge'?'Hand/Auge':GR[i],now[i]??'offen']:[`${GR[i]} ${now[i]??'offen'}`];return w.map((t,j)=>`<text x="${p[0]}" y="${p[1]+j*18}" text-anchor="${p[2]}">${t}</text>`).join('')}).join('');
+  $('radar').setAttribute('aria-label',[0,1,2,3].map(i=>`${GR[i]}: ${now[i]??'offen'}`).join(', '));$('radarT').textContent=old.some(x=>x!==null)?'Gefüllt: dein Können heute. Gestrichelt: vor zwei Wochen.':'Dein Können je Bereich, 0 bis 100. Nach zwei Wochen siehst du hier auch den Vergleich zu früher.';
+  const cnt={};S.log.forEach(e=>{const d=day(e.t);cnt[d]=(cnt[d]||0)+1});const t=new Date();t.setHours(12,0,0,0);const wd=(t.getDay()+6)%7,cells=[];let act=0;for(let i=0;i<84;i++){const d=new Date(t);d.setDate(d.getDate()-wd-77+i);const n=cnt[day(+d)]||0,f=d>t;if(n)act++;cells.push(`<i class="${f?'fut':''}" title="${d.toLocaleDateString('de-DE')}: ${n} ${n===1?'Lauf':'Läufe'}" style="${n?`background:color-mix(in srgb,var(--tar) ${Math.min(100,35+n*11)}%,var(--line))`:''}"></i>`)}
+  $('cal').innerHTML=cells.join('');$('calT').textContent=`${act} ${act===1?'Trainingstag':'Trainingstage'}, ${S.log.length} Läufe insgesamt, längste Serie ${best()}.`;$('cal').setAttribute('aria-label',$('calT').textContent);
+  const neu=G.filter(g=>!has(e=>e.g===g.id)),wk=G.filter(g=>score(g.id)!==null).sort((a,b)=>score(a.id)-score(b.id))[0];
+  $('tip').textContent=!wk?'Starte dein erstes Training. Danach steht hier, woran du am meisten gewinnst.':neu.length?`Probier ${neu[0].n} aus. ${neu.length===1?'Das ist die letzte Übung, die':`Das ist eine von ${neu.length} Übungen, die`} dir noch ${neu.length===1?'fehlt':'fehlen'}.`:`${wk.n} ist mit ${score(wk.id)} Punkten deine schwächste Übung. Hier ist am meisten zu holen.`;
+  $('badges').innerHTML=BADGE.map(b=>`<li class="${b[2]()?'ok':''}"><b>${b[0]}</b>${b[1]}</li>`).join('')}
+$('pick').innerHTML=G.map(g=>`<option value="${g.id}">${g.n}</option>`).join('');
+if(S.log.length)$('pick').value=S.log.at(-1).g;
+function chart(){const g=by($('pick').value),a=runs(g.id),W=$('chart').clientWidth||600,H=230;
+  $('figs').innerHTML=a.length?[[val(g,(g.u==='ms'?Math.min:Math.max)(...a.map(e=>e.v))),'Bestwert'],[val(g,a.at(-1).v),'zuletzt'],[Math.max(...a.map(e=>e.p)),'meiste Punkte'],[a.length,a.length===1?'Lauf':'Läufe']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join(''):`<p>Noch kein Lauf auf Stufe ${LV[lvOf(g.id)]}. Nach dem ersten Durchgang siehst du hier deinen Verlauf.</p>`;
+  const b=a.slice(-40),x=i=>40+(W-60)*(b.length<2?.5:i/(b.length-1)),y=p=>200-1.8*p;
+  $('chart').innerHTML=[0,50,100].map(p=>`<path d="M40 ${y(p)}H${W-8}" stroke="var(--line)"/><text x="30" y="${y(p)+5}" text-anchor="end">${p}</text>`).join('')+(b.length?`<path fill="none" stroke="var(--tar)" stroke-width="3" d="M${b.map((e,i)=>x(i)+' '+y(e.p)).join('L')}"/>`+b.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e.p)}" r="5" fill="var(--tar)"><title>${new Date(e.t).toLocaleDateString('de-DE')}: ${e.p} Punkte, ${val(g,e.v)}</title></circle>`).join('')+`<text x="${W-8}" y="225" text-anchor="end">Punkte pro Lauf, letzte ${b.length}</text>`:'')}
+const ro=new ResizeObserver(chart);ro.observe($('chart'));
+
+/* ---------- Ablauf im Vollbild ---------- */
+let queue=[];
+function stop(){if(cur){cur.dead=true;cur.off?.();clearTimeout(cur.wait?.id);cur=null}arena.classList.remove('play')}
+function intro(g,note=''){stop();$('dName').textContent=g.n;$('dProg').textContent=queue.length?`Noch ${queue.length+1}`:'';snd();
+  arena.innerHTML=`<div class="mid">${note?`<p>${note}</p>`:''}<h1>${g.n}</h1><p>${g.how[lvOf(g.id)]}</p><p style="color:#e3c2c0">${g.key}</p><div class="seg">${LV.map((x,i)=>`<button data-l="${i}" aria-pressed="${i===S.lv}">${x}</button>`).sort((a,b)=>a.includes('>Auto<')?-1:b.includes('>Auto<')?1:0).join('')}</div>${S.lv>2?`<p style="color:#e3c2c0">Auto wählt gerade ${LV[lvOf(g.id)]}</p>`:''}<button class="btn" id="start">Los</button></div>`;
+  arena.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.l;local();intro(g)});
+  $('start').onclick=()=>play(g);if(!$('dlg').open)$('dlg').showModal();$('start').focus()}
+async function play(g){try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+  if(g.id==='ton'&&!ac)return intro(g,'Dieser Browser gibt keinen Ton aus.');
+  const l=lvOf(g.id),c=cur=ctx();c.game=g;arena.classList.add('play');arena.focus();c.live=false;
+  for(const n of [3,2,1]){c.put(`<div class="stim num" style="font-size:130px">${n}</div>`);sfx(330);await c.sleep(420)}c.put('');c.live=true;
+  const o=await g.play(c,l);if(c.dead)return;
+  const old=runs(g.id,l),p=points(g,o),top=old.length?Math.max(...old.map(e=>e.p)):null,had=BADGE.map(b=>b[2]()),r0=RANK.findLastIndex(r=>xpOf()>=r[0]);
+  if(o.rt.length>4){const m=avg(o.rt);o.s=Math.round(Math.sqrt(avg(o.rt.map(x=>(x-m)**2))))}
+  S.log.push({t:Date.now(),g:g.id,l,v:Math.round(o.v*10)/10,p,e:o.err,...(o.s===undefined?{}:{s:o.s})});
+  o.won=BADGE.filter((b,i)=>!had[i]&&b[2]()).map(b=>'Auszeichnung: '+b[0]);const r1=RANK.findLastIndex(r=>xpOf()>=r[0]);if(r1>r0)o.won.push('Neuer Rang: '+RANK[r1][1]);if(o.won.length)[523,659,784].forEach((f,i)=>setTimeout(()=>ac&&!S.mute&&tone(f,.09),i*110));
+  save();stop();$('pick').value=g.id;draw();result(g,o,p,top,l,old)}
+function hints(g,o,l,old){const h=[];if(old.length>1){const m=avg(old.slice(-5).map(e=>e.v)),d=(o.v-m)*(g.u==='ms'?-1:1);if(Math.abs(d)>=1)h.push(`${val(g,Math.abs(d))} ${d>0?'besser':'schlechter'} als dein letzter Schnitt.`)}
+  if(o.err>4)h.push('Nimm etwas Tempo raus, Genauigkeit kommt zuerst.');
+  else if(o.rt.length>9&&g.id!=='linie'){const k=o.rt.length>>1,a=avg(o.rt.slice(0,k)),b=avg(o.rt.slice(k));if(b>a*1.12)h.push('Am Ende wurdest du langsamer. Achte auf gleichmäßige Konzentration.');else if(b<a*.88)h.push('Du wurdest im Lauf immer schneller. Mach dich vorher kurz warm.');else if(o.s>avg(o.rt)*.35)h.push('Deine Zeiten schwanken stark. Gleichmäßig schnell schlägt einzelne Ausreißer.')}return h.join(' ')}
+function result(g,o,p,best,l,old){const mx=Math.max(1,...o.rt),up=p>=80&&l<2&&S.lv<3,nx=queue[0]&&by(queue[0]);$('dProg').textContent=LV[l];
+  arena.innerHTML=`<div class="mid"><div><div class="num big">${val(g,o.v)}</div><p>${{suche:'im Schnitt pro Zahl',ziel:'im Schnitt pro Ziel',linie:'Abweichung im Schnitt',spur:'der Zeit auf der Scheibe',fang:'der Scheiben gefangen',multi:'richtig verfolgt',flug:'im Schnitt pro Ziel',mix:'überstanden'}[g.id]||'Reaktionszeit (Median)'}</p></div>${o.rt.length?`<div class="tries" role="img" aria-label="Zeit je Versuch">${o.rt.map(t=>`<i style="height:${Math.max(5,100*t/mx)}%;${o.rt.length>25?'width:6px':''}"></i>`).join('')}</div>`:''}<h2>${p} Punkte${best===null?'':p>best?', neuer Rekord':`, Rekord ${best}`}</h2>${o.won.length?`<p style="color:var(--hit);font-weight:600">${o.won.join('<br>')}</p>`:''}<p>${/^(mix|multi|spur)$/.test(g.id)?'':o.err?`${o.err} Fehler. `:'Ohne Fehler. '}${hints(g,o,l,old)}${p>=80&&l<2?` Du bist bereit für Stufe ${LV[l+1]}${S.lv>2?', Auto schaltet beim nächsten Mal hoch':''}.`:''}</p><div class="row">${nx?`<button class="btn" id="next">Weiter: ${nx.n}</button>`:'<button class="btn" id="fin">Fertig</button>'}<button class="ghost" id="re">Nochmal</button>${up?`<button class="ghost" id="up">Stufe ${LV[l+1]}</button>`:''}</div></div>`;
+  if(nx)$('next').onclick=()=>{queue.shift();intro(nx)};else $('fin').onclick=close;
+  $('re').onclick=()=>play(g);if(up)$('up').onclick=()=>{S.lv=l+1;local();intro(g)};
+  /* kurz sperren, damit ein letzter schneller Klick nichts auslöst */
+  const bs=arena.querySelectorAll('button');bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);bs[0].isConnected&&bs[0].focus()},600)}
+function close(){stop();queue=[];$('dlg').close();draw()}
+$('quit').onclick=close;$('dlg').addEventListener('cancel',e=>{e.preventDefault();close()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)intro(cur.game,'Unterbrochen, weil die Seite im Hintergrund war.')});
+$('go').onclick=()=>{const ids=plan(),left=ids.filter(i=>!doneToday(i));queue=left.length?left:[...ids];intro(by(queue.shift()))};
+$('list').onclick=e=>{const b=e.target.closest('.lane');if(b){queue=[];intro(by(b.id.slice(2)))}};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){S.lv=+b.id.slice(2);local();draw();$('lv'+S.lv).focus()}};
+$('pick').onchange=chart;
+$('mixgo').onclick=()=>{queue=[];intro(by('mix'))};
+$('goal').innerHTML=Object.entries(GOAL).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('goal').value=S.goal;$('len').value=S.len;
+$('goal').onchange=()=>{S.goal=$('goal').value;draw()};$('len').onchange=()=>{S.len=+$('len').value;draw()};
+function snd(){$('snd').textContent=S.mute?'Ton aus':'Ton an';$('snd').setAttribute('aria-pressed',!S.mute)}
+$('snd').onclick=()=>{S.mute=!S.mute;local();snd();($('start')||arena).focus()};
+{let n=0,a=0;const f=t=>{if(!a)a=t;if(++n<40)requestAnimationFrame(f);else{const h=Math.round(39000/(t-a));if(h>20)$('hz').textContent=`Dein Bildschirm zeigt gerade etwa ${h} Bilder pro Sekunde. Dadurch kann jede Zeit um bis zu ${Math.ceil(1000/h)} ms schwanken.`}};requestAnimationFrame(f)}
+let sure=0;$('wipe').onclick=()=>{if(!sure){$('wipe').textContent='Wirklich alles löschen?';sure=setTimeout(()=>{sure=0;$('wipe').textContent='Alle Ergebnisse löschen'},4000);return}clearTimeout(sure);sure=0;S.wiped=Date.now();S.log=[];S.plan=null;save();$('wipe').textContent='Alle Ergebnisse löschen';draw()};
+draw();
+}
+</script>
+</body>
+</html>
