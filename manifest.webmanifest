@@ -1,0 +1,16 @@
+{
+  "name": "Reaktionstrainer",
+  "short_name": "Reaktion",
+  "description": "Achtzehn kurze Übungen für Reaktion, Entscheidung, Augen und Hand.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#260f14",
+  "theme_color": "#260f14",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

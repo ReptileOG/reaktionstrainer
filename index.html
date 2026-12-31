@@ -5,6 +5,10 @@
 <title>Reaktionstrainer</title>
 <meta name="claude:search" content="Ein Reaktionstrainer mit achtzehn kurzen Übungen für Reaktionszeit, schnelle Entscheidungen, Augen und Hand-Auge-Koordination. Man wählt ein Ziel wie Gaming oder Ballsport, trainiert mit mitwachsender Schwierigkeit und verfolgt Können, Rang und Auszeichnungen. Gestaltet wie eine rote Laufbahn, jede Übung ist eine Bahn. Auch: reaction time test, aim trainer, Stroop, Go/No-Go, Schulte-Tabelle, brain training.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#260f14">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0e0d);--ink:light-dark(#2a1210,#fbeeea);--soft:light-dark(#6d4a44,#cfaea7);--line:light-dark(#e6d3ce,#4a2a25);--tar:light-dark(#b83f25,#7d2917);--tar2:light-dark(#a5351d,#6c2213);--deep:#260f14;--hit:#5fe0e6}
@@ -113,7 +117,7 @@ dialog[open]{display:flex;flex-direction:column}
 </svg>
 <div class="in">
 <div><h1>Reaktionstrainer</h1><p>Achtzehn kurze Übungen für Reaktion, Entscheidung, Augen und Hand. Die Schwierigkeit wächst mit dir mit.</p></div>
-<div class="today"><div><h3 id="tTitle">Training heute</h3><ol id="plan"></ol><div class="set"><select id="goal" aria-label="Trainingsziel"></select><select id="len" aria-label="Länge des Trainings"><option value="3">Kurz, 3 Übungen</option><option value="6">Mittel, 6 Übungen</option><option value="10">Lang, 10 Übungen</option></select></div></div><div class="streak"><span class="num" id="streak">0</span><span id="streakL">Tage in Folge</span></div><div class="rank"><span class="num" id="rank"></span><div class="meter"><i id="xpb"></i></div><span id="xp"></span></div><div class="acts"><button class="btn" id="go">Training starten</button><button class="ghost" id="mixgo">Blitzmix spielen</button></div></div>
+<div class="today"><div><h3 id="tTitle">Training heute</h3><ol id="plan"></ol><div class="set"><select id="goal" aria-label="Trainingsziel"></select><select id="len" aria-label="Länge des Trainings"><option value="3">Kurz, 3 Übungen</option><option value="6">Mittel, 6 Übungen</option><option value="10">Lang, 10 Übungen</option></select></div></div><div class="streak"><span class="num" id="streak">0</span><span id="streakL">Tage in Folge</span></div><div class="rank"><span class="num" id="rank"></span><div class="meter"><i id="xpb"></i></div><span id="xp"></span></div><div class="acts"><button class="btn" id="go">Training starten</button><button class="ghost" id="mixgo">Blitzmix spielen</button><button class="ghost" id="inst" hidden>App installieren</button></div></div>
 </div></header>
 
 <main>
@@ -378,6 +382,12 @@ $('goal').onchange=()=>{S.goal=$('goal').value;draw()};$('len').onchange=()=>{S.
 function snd(){$('snd').textContent=S.mute?'Ton aus':'Ton an';$('snd').setAttribute('aria-pressed',!S.mute)}
 $('snd').onclick=()=>{S.mute=!S.mute;local();snd();($('start')||arena).focus()};
 {let n=0,a=0;const f=t=>{if(!a)a=t;if(++n<40)requestAnimationFrame(f);else{const h=Math.round(39000/(t-a));if(h>20)$('hz').textContent=`Dein Bildschirm zeigt gerade etwa ${h} Bilder pro Sekunde. Dadurch kann jede Zeit um bis zu ${Math.ceil(1000/h)} ms schwanken.`}};requestAnimationFrame(f)}
+/* ---------- Als App installieren ---------- */
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{ask=null;$('inst').hidden=true});
+$('inst').onclick=()=>{ask?.prompt();ask=null;$('inst').hidden=true};
+if('serviceWorker' in navigator&&!window.claude&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let sure=0;$('wipe').onclick=()=>{if(!sure){$('wipe').textContent='Wirklich alles löschen?';sure=setTimeout(()=>{sure=0;$('wipe').textContent='Alle Ergebnisse löschen'},4000);return}clearTimeout(sure);sure=0;S.wiped=Date.now();S.log=[];S.plan=null;save();$('wipe').textContent='Alle Ergebnisse löschen';draw()};
 draw();
 }

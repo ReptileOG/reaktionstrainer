@@ -4,7 +4,9 @@ Achtzehn kurze Übungen für Reaktionszeit, schnelle Entscheidungen, Augen und H
 
 ## Starten
 
-`index.html` herunterladen und im Browser öffnen. Es muss nichts installiert werden. Nur die Schriftart kommt aus dem Internet, ohne Verbindung wird eine Ersatzschrift benutzt.
+https://reptileog.github.io/reaktionstrainer/ öffnen.
+
+Als App installieren: in Chrome oder Edge auf „App installieren“ tippen (oder im Browsermenü), auf dem iPhone in Safari über Teilen und „Zum Home-Bildschirm“. Danach startet der Trainer in einem eigenen Fenster und läuft auch ohne Internet.
 
 ## Übungen
 
@@ -24,4 +26,4 @@ Die Ergebnisse liegen im Browser (localStorage) und bleiben auf dem jeweiligen G
 
 ## Aufbau
 
-Alles steckt in `index.html`: Gestaltung, Übungen und Auswertung. Die Übungen stehen im Array `G`, die Trainingsziele in `GOAL` und die Auszeichnungen in `BADGE`.
+Gestaltung, Übungen und Auswertung stecken in `index.html`. `manifest.webmanifest`, `sw.js` und `icons/` machen daraus eine installierbare App, die offline läuft. Die Übungen stehen im Array `G`, die Trainingsziele in `GOAL` und die Auszeichnungen in `BADGE`.
